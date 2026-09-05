@@ -33,13 +33,34 @@ physical audio I/O or packaged Desktop.
 
 ## Two-minute synthetic test
 
-Requirements: a DSH Web profile, pnpm on `PATH`, Chrome or Edge, and a
-disposable test profile or environment. No Qwen credential or microphone
-permission is needed. Check the required package manager is available, then
-install the immutable preview:
+Requirements: an already-running, disposable DSH Web environment built from
+exact [`dsh-v0.1.2-alpha.2`](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.1.2-alpha.2),
+pnpm on `PATH`, and Chrome or Edge. This is the reference runtime for the
+[Preview.5 synthetic receipt](https://github.com/Jstn-1g/dsh-live-voice/releases/download/v0.3.0-preview.5/dsh-live-voice-0.3.0-preview.5-alpha2-synthetic-receipt.json).
+The two minutes cover the demo, not setting up Harness. No Qwen credential or
+microphone permission is needed. First check the CLI and package manager:
 
 ```sh
+dsh --version
 pnpm --version
+```
+
+For this exact-version tester path, DSH must report `0.1.2-alpha.2` from that
+source-built environment. The CLI version alone does not establish the versions
+of dependencies in a separately installed CLI. A newer DSH is not interchangeable:
+immutable Preview.5 excludes alpha.3 and later prereleases, even where
+post-release `main` has separate evidence. See [Runtime support](#runtime-support)
+for the exact artifact behind other results.
+
+If the version differs or either command is unavailable, stop before installing
+and [report the setup blocker](https://github.com/Jstn-1g/dsh-live-voice/issues/new?template=synthetic-tester-report.yml).
+Choose **Install command not started** and **Inconclusive**; enter the exact DSH
+version, or **Not available** if it could not be obtained. Do not force peer
+dependencies or downgrade an existing profile to run this test.
+
+Once the preflight matches, install the immutable preview:
+
+```sh
 dsh plugin --profile web add github:Jstn-1g/dsh-live-voice#v0.3.0-preview.5
 ```
 

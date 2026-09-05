@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Put the exact Preview.5 runtime preflight before installation, distinguish
+  demo time from Harness setup, and allow honest pre-install blocker reports
+  without claiming a completed run. No release or compatibility range changes.
 - Add a focused Preview.5 synthetic tester form that records the exact runtime,
   last successful stage, observed checkpoints, outcome, and stopping point with
   first-hand and privacy-safe attestations. The two-minute path now also checks

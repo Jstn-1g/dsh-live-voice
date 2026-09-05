@@ -16,19 +16,24 @@ const field = (source: string, id: string): string => {
 }
 
 describe('two-minute synthetic tester report contract', () => {
-  it('preflights pnpm and links directly to the focused form', async () => {
+  it('preflights the exact runtime and pnpm before the immutable install', async () => {
     const source = (await readFile(README, 'utf8')).replace(/\r\n/gu, '\n')
     const start = source.indexOf('## Two-minute synthetic test')
     const end = source.indexOf('\n## ', start + 3)
     const quickstart = source.slice(start, end)
     const preflight = quickstart.indexOf('pnpm --version')
+    const runtimePreflight = quickstart.indexOf('dsh --version')
     const install = quickstart.indexOf(
       'dsh plugin --profile web add github:Jstn-1g/dsh-live-voice#v0.3.0-preview.5',
     )
 
     expect(quickstart).toContain('pnpm on `PATH`')
     expect(preflight).toBeGreaterThanOrEqual(0)
+    expect(runtimePreflight).toBeGreaterThanOrEqual(0)
     expect(install).toBeGreaterThan(preflight)
+    expect(install).toBeGreaterThan(runtimePreflight)
+    expect(quickstart.slice(0, install)).toContain('`0.1.2-alpha.2`')
+    expect(quickstart.slice(0, install)).toContain('Install command not started')
     expect(quickstart).toContain('issues/new?template=synthetic-tester-report.yml')
   })
 
@@ -51,6 +56,8 @@ describe('two-minute synthetic tester report contract', () => {
 
     expect(field(source, 'voice-version')).toContain('value: v0.3.0-preview.5')
     expect(field(source, 'harness-version')).toContain('Run dsh --version')
+    expect(field(source, 'harness-version')).toContain('Not available')
+    expect(field(source, 'outcome')).toContain('Inconclusive if setup stopped before installation')
 
     const stage = field(source, 'furthest-stage')
     expect(stage).toContain('Install command not started')
@@ -69,7 +76,7 @@ describe('two-minute synthetic tester report contract', () => {
     const source = (await readFile(TEMPLATE, 'utf8')).replace(/\r\n/gu, '\n')
     const attestations = field(source, 'attestations')
 
-    expect(attestations).toContain('I personally ran this exact path')
+    expect(attestations).toContain('I personally attempted the setup or demo stages reported here')
     expect(attestations).toContain('not a download-only or second-hand report')
     expect(attestations).toContain('credentials, recordings, real transcripts')
     expect(attestations).toContain('Session IDs')
