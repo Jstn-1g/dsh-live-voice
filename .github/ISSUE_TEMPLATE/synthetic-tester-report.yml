@@ -8,6 +8,7 @@ body:
     attributes:
       value: |
         Thank you for testing the fixed, credential-free Preview.5 path from issue #58.
+        A setup attempt that stops before installation is welcome; it is not a completed demo.
         A stopping point is as useful as a pass. Do not include credentials, recordings,
         real transcripts, Session IDs, workspace content, tokens, cookies, personal data,
         identifying logs, or absolute local paths.
@@ -23,7 +24,7 @@ body:
     id: harness-version
     attributes:
       label: DSH version
-      description: Run dsh --version and enter only that value; do not paste a log or path.
+      description: Run dsh --version and enter only that value, or Not available if the command could not run. Do not paste a log or path.
       placeholder: dsh-v0.1.2-alpha.2
     validations:
       required: true
@@ -75,7 +76,7 @@ body:
     id: stopping-point
     attributes:
       label: Where did you stop or hesitate?
-      description: If you completed the path, enter Completed and name the least-clear step.
+      description: For a preflight blocker, name the unavailable command or version mismatch. If you completed the path, enter Completed and name the least-clear step.
       placeholder: The visible step or smallest sanitized error; no logs or private values
     validations:
       required: true
@@ -83,6 +84,7 @@ body:
     id: outcome
     attributes:
       label: Outcome
+      description: Choose Inconclusive if setup stopped before installation; unattempted demo stages are not failures.
       options:
         - Passed
         - Failed
@@ -95,7 +97,7 @@ body:
     attributes:
       label: Report boundaries
       options:
-        - label: I personally ran this exact path in my own test environment; this is not a download-only or second-hand report.
+        - label: I personally attempted the setup or demo stages reported here in my own test environment; this is not a download-only or second-hand report.
           required: true
         - label: I did not include credentials, recordings, real transcripts, Session IDs, workspace content, tokens, cookies, personal data, identifying logs, or absolute local paths.
           required: true
