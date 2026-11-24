@@ -8,6 +8,7 @@
 · [Watch the 24-second demo](assets/dsh-live-voice-synthetic-demo.mp4)
 · [Report the stopping point](https://github.com/Jstn-1g/dsh-live-voice/issues/new?template=synthetic-tester-report.yml)
 · [Preview release](https://github.com/Jstn-1g/dsh-live-voice/releases/tag/v0.3.0-preview.5)
+· [Compatibility receipt](docs/compatibility.md)
 
 DSH Live Voice is built for one bounded voice turn: speak, hear returned audio,
 review both transcripts, and decide whether to place your own words into the
