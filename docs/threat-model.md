@@ -26,6 +26,13 @@
 
 ## Added in the v0.3 preview
 
+The bundled synthetic provider is a separate explicit identity, not a fallback
+from Qwen. Its exact destination is bound into the one-shot consent subject and
+ready authorization. It resolves no credential, opens no external provider
+connection, reads no microphone, retains only an input-byte count, and emits
+fixed local transcripts plus a bounded chime. Mixed-provider disclosure or
+authorization fails closed.
+
 The provider handshake binds the created and updated session identity, requires
 the requested allowlisted model, and confirms effective audio/text, PCM, manual-
 turn configuration. The one-turn capability bounds input/output chunks, turn
@@ -62,9 +69,10 @@ Provider cancellation and barge-in, continuous turns, browser CSP compatibility,
 packaged served-Web shell behavior, portable `file://` + IPC transport, and
 interruption latency remain deferred. Browser capture/playback still require a
 physical-device packaged-shell smoke; live
-handshake and audio behavior require credentialed functional testing. Provider retention, deletion,
-or residency claims require authoritative provider policy or contractual
-evidence and cannot be inferred from fake tests or successful live connections.
+handshake and audio behavior require credentialed functional testing. Provider
+retention, deletion, or residency claims require authoritative provider policy
+or contractual evidence and cannot be inferred from fake tests or successful
+live connections.
 
 ## Known unresolved boundary
 

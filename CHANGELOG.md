@@ -1,5 +1,66 @@
 # Changelog
 
+## Unreleased
+
+- Add a focused Preview.5 synthetic tester form that records the exact runtime,
+  last successful stage, observed checkpoints, outcome, and stopping point with
+  first-hand and privacy-safe attestations. The two-minute path now also checks
+  the DSH plugin command's required pnpm dependency before install. The general
+  release-evidence form remains available for provider, device, lifecycle, and
+  packaged-shell paths.
+- Admit exact DSH `0.1.2-alpha.3` only after a clean source build and both
+  authenticated packed-plugin composition smokes passed at upstream commit
+  `dd6322d604e00eec1ba5e0c8541159906a21094a`. The deterministic fake-provider
+  and bundled credential-free synthetic paths each verified launch-token
+  exchange, authenticated Workspace/Session RPC, exact-Session binding, one
+  completed turn, transcripts, and disposal. Future alpha versions remain
+  excluded. This applies to post-release `main`, not immutable Preview.5, and
+  does not prove credential-backed Qwen, physical audio, BFCache, or packaged
+  Desktop.
+- Document alpha.3's intentional removal of the optional SQLite Session
+  persistence backend. DSH Live Voice does not use that backend, but an
+  SQLite-backed profile must be exported with its older DSH version before
+  upgrading; a newer-written Session store must not be downgraded in place.
+
+## 0.3.0-preview.5
+
+- Add a separate no-secret hosted proof pinned to immutable preview.4 and exact
+  DSH alpha.2. It validates an exact 40-field sanitized receipt before exposing
+  it in the job summary and one direct JSON artifact. The historical alpha.1
+  workflow remains byte-bound to immutable preview.3.
+- Add an explicit `synthetic-demo` provider and make it the bundled install
+  path. It runs one deterministic, credential-free turn without contacting an
+  external provider or requesting a microphone. The disclosure, controls,
+  fixed transcripts, bounded chime, and draft handoff stay visibly labeled as
+  synthetic; there is no silent fallback from Qwen.
+- Bind the disclosed provider into the one-shot consent subject, ready event,
+  browser capture selection, and manual-turn authorization. Mixed-provider
+  disclosure or authorization fails closed.
+- Add an end-to-end localhost carrier regression proving the bundled synthetic
+  path never validates or resolves Qwen-only configuration and completes with
+  exact-session authority checks, bounded PCM, fixed transcripts, and no
+  credential access.
+- Add an exact-alpha.2 authenticated packed-install smoke for the bundled demo.
+  It retains the package patch, uses no profile override, credential, Qwen shim,
+  or external provider server, and verifies fixed transcripts, the bounded
+  chime, completed turn, and deterministic disposal.
+- Lead the README with the user experience, add a two-minute install/test/remove
+  path, a reproducible 24-second scripted walkthrough with a synthetic chime,
+  a five-tester CTA, and structured setup-stage/stopping-point fields. Adoption
+  measurement explicitly excludes clones and asset downloads.
+
+## 0.3.0-preview.4
+
+- Add exact DSH `0.1.2-alpha.2` source compatibility without changing the
+  immutable preview.3 artifact. The development graph now follows the
+  alpha.2 package ownership split and Cordis cohort, while retaining an
+  explicit direct client-store type edge and moving the renderer integration
+  proof away from the removed client-runtime package.
+- Add an authenticated packed-plugin composition smoke pinned to the exact
+  `dsh-v0.1.2-alpha.2` tag and commit. Future alpha versions remain excluded;
+  credential-backed Qwen, physical audio devices, BFCache, and packaged
+  Desktop remain outside this proof.
+
 ## 0.3.0-preview.3
 
 - Fix exact-Session lifecycle isolation during DSH client-side navigation.

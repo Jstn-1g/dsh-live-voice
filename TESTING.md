@@ -24,14 +24,14 @@ status.
 The current preview is implemented for the served DSH Web profile. A packaged
 shell may test it only when that exact shell embeds the ordinary HTTP(S) Web
 profile; name the shell, version, commit or immutable asset, and carrier in the
-report. The candidate Tauri v0.9.3 receipt is tracked in [issue
-#9](https://github.com/Jstn-1g/dsh-live-voice/issues/9).
+report. The candidate Tauri v0.9.3 receipt is tracked in
+[issue #9](https://github.com/Jstn-1g/dsh-live-voice/issues/9).
 
 Do not attempt to report the Harness-documented `file://` + IPC Desktop model
 as supported. The current controller rejects `file:` and its custom socket is
-reachable only through a `ctx.webServer.registerUpgrade` route. [Issue
-#20](https://github.com/Jstn-1g/dsh-live-voice/issues/20) must supply or validate
-a portable transport before that architecture can be tested.
+reachable only through a `ctx.webServer.registerUpgrade` route.
+[Issue #20](https://github.com/Jstn-1g/dsh-live-voice/issues/20) must supply or
+validate a portable transport before that architecture can be tested.
 
 ## Disposable Windows packaged-shell preflight
 
@@ -88,42 +88,46 @@ not download, install, launch, persist configuration, uninstall, or delete.
 `readyForDisposableInstall: true` authorizes only the exact shell install in the
 throwaway VM. It is not ready-to-test evidence, a Harness-core identity, or a
 packaged-Desktop pass. Preserve the same `DSH_HOME`, environment, `PATH`, launch
-context, and installer throughout that disposable-VM run, then bind the later
-#9 receipt to the core and plugin revisions actually installed.
+context, and installer throughout that disposable-VM run, then bind the later #9
+receipt to the core and plugin revisions actually installed.
 
 ## Install and mount check
 
 Install the exact preview into the Web profile:
 
 ```sh
-dsh plugin --profile web add github:Jstn-1g/dsh-live-voice#v0.3.0-preview.3
+dsh plugin --profile web add github:Jstn-1g/dsh-live-voice#v0.3.0-preview.5
 ```
 
 Restart the Web profile, open a live Session, and inspect the composer tool row.
-The microphone control should be labeled **Open DSH Live Voice**. Opening it
-should show a disclosure panel with the audio destination, exported Harness
-context, execution authority, retention status, Session, Workspace, and expiry.
+The voice control should be labeled **Open DSH Live Voice**. Opening it
+should show a disclosure panel for **Local deterministic synthetic demo**, with
+the exported Harness context, execution authority, retention status, Session,
+Workspace, and expiry.
 
-Use a clean browser profile or reset the site's microphone permission before
-checking permission timing. At this point the browser must not have requested
-microphone permission. The provider credential must not be resolved and the
-provider connection must not open until **Continue setup** consumes the exact-
-session disclosure. A second explicit **Start recording** action is the only
-included path that may request microphone permission.
+The bundled `synthetic-demo` row must not request microphone permission, resolve
+a provider credential, or open an external provider connection. After
+**Continue setup**, choose **Start synthetic demo**, then **Finish demo and
+request response**. A fixed local response, two clearly synthetic transcripts,
+and a short bounded chime should appear. **Use my transcript as draft** must
+change only the still-current draft and must not submit it.
 
-An install-and-mount report can stop before **Continue setup**. It does not need
-a provider credential, microphone, speaker, or captured speech.
+An install-and-mount report can stop at any stage and record its last successful
+step. It does not need a provider credential, microphone, or captured speech.
 
 ## Provider configuration
 
 The installed bundle adds the compatibility-stable `guarded-live-voice` row.
-Override that row in the Web profile's local patch with a Model Studio workspace
-identifier and a credential reference, never a credential value:
+The installed row explicitly uses `provider: synthetic-demo`. To test Qwen,
+override that row in the Web profile's local patch with `provider: qwen`, a
+Model Studio workspace identifier, and a credential reference, never a
+credential value:
 
 ```yaml
 - id: guarded-live-voice
   name: dsh-live-voice
   config:
+    provider: qwen
     credentialRef: DASHSCOPE_API_KEY
     dashscopeWorkspaceId: your-workspace-id
     model: qwen-audio-3.0-realtime-plus
@@ -179,7 +183,10 @@ DSH_HARNESS_ROOT=/absolute/path/to/deepseek-harness \
   pnpm run smoke:harness:fake-qwen
 ```
 
-Revision boundary: the `v0.3.0-preview.3` source tag includes
+Revision boundary: the `v0.3.0-preview.5` source tag adds the explicit local
+synthetic provider. The `v0.3.0-preview.4` source tag includes the exact-alpha.2
+authenticated fake-provider composition smoke. The `v0.3.0-preview.3` source
+tag includes
 `smoke:harness:alpha-auth`, `smoke:browser:bfcache`, and
 `smoke:harness:browser:bfcache`, including the SPA Session-switch regression;
 the `v0.3.0-preview.1` source does not. The
@@ -196,25 +203,64 @@ DSH_HARNESS_ROOT=/absolute/path/to/deepseek-harness \
   pnpm run smoke:harness:alpha-auth
 ```
 
+For the exact source-built `dsh-v0.1.2-alpha.2` authenticated Web profile, run
+the separately pinned alpha.2 smoke under the same clean-build and receipt
+requirements:
+
+```sh
+DSH_HARNESS_ROOT=/absolute/path/to/deepseek-harness \
+  pnpm run smoke:harness:alpha2-auth
+```
+
+To install and exercise the bundled zero-credential provider instead of the
+Qwen-shaped fake server, run:
+
+```sh
+DSH_HARNESS_ROOT=/absolute/path/to/deepseek-harness \
+  pnpm run smoke:harness:alpha2-synthetic-demo
+```
+
+This path keeps the packed bundle's `provider: synthetic-demo` row, sets no
+credential or provider transport shim, requires the exact disclosure and fixed
+transcripts, validates the bounded chime, and proves turn and gateway disposal.
+It still does not exercise physical audio, live Qwen, BFCache, or Desktop.
+
 For a reproducible hosted path, fork or sync this repository, enable Actions in
 the fork, and manually run the
-[`Exact-alpha authenticated Web proof`](https://github.com/Jstn-1g/dsh-live-voice/actions/workflows/alpha-auth-proof.yml)
-workflow from the fork's Actions page. It checks out immutable preview.3 and
-the exact alpha commit, installs both frozen lockfiles, runs the complete plugin
-check, produces the official Harness build receipt, and prints only the smoke's
-sanitized result. The official packed-plugin profile install may use the public
-npm registry to resolve the preview's declared dependencies; the workflow
-requests no secrets, so do not add any. A run owned by this repository is
-maintainer repeatability evidence, not the independent reproduction requested
-in [issue #19](https://github.com/Jstn-1g/dsh-live-voice/issues/19).
+[`Exact-alpha.2 authenticated Web proof`](https://github.com/Jstn-1g/dsh-live-voice/actions/workflows/alpha2-auth-proof.yml)
+workflow from the fork's Actions page. It checks out immutable preview.4 and
+the exact alpha.2 commit, installs both frozen lockfiles, runs the complete
+plugin check, produces the official Harness build receipt, and prints only the
+smoke's sanitized result. A successful run also exposes the validated receipt
+in its public job summary and as one downloadable JSON file retained for 30
+days; raw output is never part of that artifact. The official packed-plugin
+profile install may use the public npm registry to resolve the preview's
+declared dependencies; the workflow requests no secrets, so do not add any. A
+run owned by this repository is maintainer repeatability evidence, not the
+independent reproduction requested in
+[issue #19](https://github.com/Jstn-1g/dsh-live-voice/issues/19).
 
-It requires a real unauthenticated `401`, privately exchanges the launch token
-for the Harness cookie, then exercises the advertised client combo,
-workspace/session RPC, and one fake-provider voice turn. Its sanitized receipt
-contains no token or cookie. This is exact-tag source-build evidence only. The
-published peer set admits `0.1.2-alpha.1` exactly, not later alpha builds; this
-smoke does not prove credential-backed Qwen, physical audio, BFCache, packaged
-Desktop, or broad alpha compatibility.
+Alpha.2's generated client region labels include the absolute checkout root,
+so its aggregate client-artifact digest is scoped to the build environment. The
+hosted validator therefore requires the exact 220-file count and a lowercase
+SHA-256 value while preserving the environment-scoped digest in the receipt; it
+continues to pin the stable Web-index digest exactly. A local receipt can report
+a different aggregate digest while its own official build record self-verifies.
+
+The earlier
+[`Exact-alpha authenticated Web proof`](https://github.com/Jstn-1g/dsh-live-voice/actions/workflows/alpha-auth-proof.yml)
+remains pinned to immutable preview.3 and exact alpha.1. Preserve its historical
+receipts as evidence for those inputs; do not reinterpret them as preview.4 or
+alpha.2 results.
+
+Each hosted workflow requires a real unauthenticated `401`, privately exchanges
+the launch token for the Harness cookie, then exercises the advertised client
+combo, workspace/session RPC, and one fake-provider voice turn. Its sanitized
+receipt contains no token or cookie. This is exact-tag source-build evidence
+only. The current hosted workflow admits exact alpha.2 and the historical
+preview.3 workflow admits exact alpha.1; neither admits later alpha builds.
+These smokes do not prove credential-backed Qwen, physical audio, BFCache,
+packaged Desktop, or broad alpha compatibility.
 
 The test-only IPC-equivalent proof requires clean DSH Live Voice and exact
 `dsh-v0.1.2-alpha.1` (`cd5ef8148158c3a752a658978873241fdf8e2bbc`)
@@ -299,8 +345,9 @@ event streams reconnect, the active resources are released, the original draft
 is unchanged, an active SPA switch stops the old Session without `pagehide`,
 and restored or newly mounted lifecycles require fresh disclosure, challenges,
 and Session binding. The receipt records the exact DSH commit/version,
-built-client artifact digest, Web index digest, Chrome, Playwright, OS, and explicit claim
-limits. It uses a fake loopback provider and synthetic Web Audio; it does not
+built-client artifact digest, Web index digest, Chrome, Playwright, OS, and
+explicit claim limits. It uses a fake loopback provider and synthetic Web Audio;
+it does not
 use a real provider credential or credential-backed Qwen, a physical microphone
 or speaker, an OS indicator, or packaged Desktop. Issue #7 remains open until
 another tester independently reproduces an exact-environment result.
@@ -325,8 +372,8 @@ dsh plugin --profile web remove dsh-guarded-live-voice
 Remove any machine-local `guarded-live-voice` override that you added, then
 restart the Web profile. A packaged served-Web shell still needs its own
 restart and uninstall receipt; do not infer that result from a CLI Web-profile
-removal. A `file://` + IPC shell additionally needs the transport work in issue
-#20 before this removal procedure applies.
+removal. A `file://` + IPC shell additionally needs the transport work in
+issue #20 before this removal procedure applies.
 
 ## Report the result
 

@@ -30,6 +30,8 @@ these are proven:
 - provider output fails closed if the live Session object or Workspace binding
   changes after commit, and post-commit binary frames cannot overtake commit;
 - the one-shot carrier releases its connection slot after terminal completion;
+- a packaged-shell restart proves the old Harness writer has drained and
+  disposed before a replacement can write the same persisted Session;
 - build, packed-install, and current DSH profile smokes pass; and
 - documentation states only behavior demonstrated by those gates.
 
@@ -39,16 +41,25 @@ these are proven:
 DSH Web profile over HTTP(S) can, in principle, reach the current
 `/guarded-voice` WebSocket. [Issue #9](https://github.com/Jstn-1g/dsh-live-voice/issues/9)
 requires an exact install, restart, credential-free mount, uninstall, and
-cleanup receipt before that shell is claimable.
+cleanup receipt before that shell is claimable. That restart receipt must also
+show an ordered, quiescent handoff between Harness instances. The exact alpha's
+JSONL backend supports one live writer per Session; upstream
+[discussion #5103](https://github.com/deepseek-ai/deepseek-harness/discussions/5103)
+and a controlled exact-alpha reproduction show that overlapping backend
+instances that load and write the same Session ID can commit a sequence rollback
+and make the complete Session history fail closed. Live Voice does not repair
+Harness logs, so overlapping writers for one persisted Session remain
+disallowed and any affected log must be backed up before recovery.
 
 Harness `dsh-v0.1.2-alpha.1` also documents a packaged Electron model that
 loads the UI over `file://` and carries Fetch through IPC. The current voice
 client rejects non-HTTP(S) pages and its Host side registers only a Web-server
-upgrade, so the IPC model cannot pass the present implementation. [Issue
-#20](https://github.com/Jstn-1g/dsh-live-voice/issues/20) is the prerequisite
-transport task. A served-Web shell receipt must not be promoted into an IPC
-Desktop claim. Portable support for every Desktop carrier is not a v0.3 release
-requirement: the current release decision requires credential-backed Qwen and
+upgrade, so the IPC model cannot pass the present implementation.
+[Issue #20](https://github.com/Jstn-1g/dsh-live-voice/issues/20) is the
+prerequisite transport task. A served-Web shell receipt must not be promoted
+into an IPC Desktop claim. Portable support for every Desktop carrier is not a
+v0.3 release requirement: the current release decision requires
+credential-backed Qwen and
 at least one packaged-client physical-device smoke.
 
 ### Exact-alpha IPC-equivalent feasibility proof
@@ -123,6 +134,79 @@ range admits this exact alpha in addition to the existing rc line; it does
 **not** establish later or broad alpha compatibility, use
 credential-backed Qwen, request a physical microphone or speaker, inspect an
 OS device indicator, exercise BFCache, or exercise packaged Desktop.
+
+## Official DSH alpha.2 authenticated composition smoke
+
+`pnpm run smoke:harness:alpha2-auth` applies the same fail-closed authenticated
+composition contract to an exact, clean, source-built
+`dsh-v0.1.2-alpha.2` checkout at
+`0a53fb55bea101816fa226bb964ae2bed71c343b`. It requires the official Web client
+artifact receipt, packs the current plugin, installs it through the official
+CLI into a disposable shipped `web` profile, rejects an unauthenticated voice
+upgrade, exchanges the private launch token in memory, and completes one
+deterministic fake-provider voice turn through the authenticated workspace and
+Session RPC path.
+
+The recorded preview.4 compatibility run used Node 24.19.0 and pnpm 11.7.0. It
+validated 220 official client artifacts with SHA-256
+`b4eda9de7c289a97164a7f1c7c90f4a3ee3f601ca6c1a90d70ff5e600242a3c4` and a
+Web index with SHA-256
+`d666c73f848b9c4a72501750750194231fa97bdb507f17b8b3bf692fac1eaab9`. This
+evidence belongs to the tested preview.4 revision, not immutable preview.3. The
+explicit peer range admits alpha.2 but does not admit later alpha versions.
+This smoke does not use credential-backed Qwen, request a physical microphone
+or speaker, inspect an OS device indicator, exercise BFCache, or exercise
+packaged Desktop.
+
+`pnpm run smoke:harness:alpha2-synthetic-demo` is the separate exact-alpha.2
+zero-credential path. The official CLI installs the packed plugin into a
+disposable authenticated Web profile while retaining the bundle's explicit
+`provider: synthetic-demo` row. The proof creates a real Workspace and Session,
+consumes the exact provider-bound disclosure, sends one bounded PCM frame, and
+requires the fixed transcripts, one 4,800-byte deterministic chime, completed
+terminal event, and provider/gateway disposal. It creates no Qwen shim or fake
+provider server and configures no credential.
+
+This proves the packed in-process demo on that exact served-Web alpha.2
+composition. It does not prove a physical microphone or speaker, BFCache,
+packaged Desktop, credential-backed Qwen, a live provider, or any later alpha.
+
+## Official DSH alpha.3 authenticated composition smokes
+
+`pnpm run smoke:harness:alpha3-auth` and
+`pnpm run smoke:harness:alpha3-synthetic-demo` apply the same fail-closed
+contracts to an exact, clean, source-built `dsh-v0.1.2-alpha.3` checkout at
+`dd6322d604e00eec1ba5e0c8541159906a21094a`. Both pack the current plugin,
+install it through the official CLI into a disposable shipped `web` profile,
+require an unauthenticated voice upgrade to receive `401`, exchange the private
+launch token only in memory, and bind authenticated Workspace and Session RPC.
+
+The recorded post-release candidate run used Live Voice commit
+`3f80cc790be8858ab1fbb2acf6761428cd362647`, Node 24.19.0, and pnpm 11.7.0.
+The exact Harness build produced 220 official client artifacts; their aggregate
+SHA-256 was
+`50aa1a17a5b00e3c12fcf7b3307af2e069a4b7a291c33c4b102b372022a665d1`, and
+the Web index SHA-256 was
+`444492712f6d5f5c6a0e6741ebd2db04b929d88a269c768102f28b50e6384ab6`.
+The fake-provider path completed the exact four-event manual turn. The bundled
+synthetic path used no credential, external provider server, or transport shim
+and produced the fixed transcripts plus one 4,800-byte deterministic chime.
+Both paths disposed their provider and gateway resources.
+
+These receipts apply only to that Live Voice revision and exact alpha.3 source
+commit. They do not rebind immutable Preview.5 or prove credential-backed Qwen,
+a physical microphone or speaker, BFCache, packaged Desktop, a live provider,
+or any later alpha. Alpha.3 intentionally removes the optional SQLite Session
+persistence backend; export an SQLite-backed profile with its older DSH version
+before upgrading, and never downgrade a Session store in place after a newer
+release has written it.
+
+The ordinary development lock intentionally remains on alpha.2 until the
+freshly published alpha.3 packages clear this repository's 24-hour
+minimum-release-age policy. The source-built alpha.3 smokes use the exact
+upstream commit in a separate checkout, so this quarantine does not broaden or
+weaken the compatibility claim. Promoting alpha.3 into the development lock is
+a later, separately verified supply-chain update.
 
 ## Controlled Chromium raw-unload smoke
 
